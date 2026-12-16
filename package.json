@@ -1,0 +1,11 @@
+{
+  "name": "notes-app",
+  "private": true,
+  "description": "Full-stack notes app (React + Node/Express + MySQL)",
+  "scripts": {
+    "db:up": "docker compose up -d mysql",
+    "db:down": "docker compose down",
+    "sonar:up": "docker compose --profile sonar up -d sonarqube",
+    "sonar": "docker run --rm --network host -e SONAR_HOST_URL=http://localhost:9000 -e SONAR_TOKEN=$SONAR_TOKEN -v \"$PWD:/usr/src\" sonarsource/sonar-scanner-cli"
+  }
+}
