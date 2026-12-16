@@ -1,0 +1,7 @@
+{
+  "require": ["tsx/cjs"],
+  "extension": ["ts"],
+  "spec": "test/**/*.test.ts",
+  "recursive": true,
+  "exit": true
+}
