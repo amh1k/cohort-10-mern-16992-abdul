@@ -9,7 +9,7 @@ services:
       MYSQL_PASSWORD: notes
       MYSQL_DATABASE: notes_app
     ports:
-      - '3306:3306'
+      - '127.0.0.1:3306:3306'
     volumes:
       - mysql-data:/var/lib/mysql
       - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
@@ -24,11 +24,20 @@ services:
     container_name: notes-sonarqube
     profiles: ['sonar']
     ports:
-      - '9000:9000'
+      - '127.0.0.1:9000:9000'
     volumes:
       - sonarqube-data:/opt/sonarqube/data
       - sonarqube-extensions:/opt/sonarqube/extensions
       - sonarqube-logs:/opt/sonarqube/logs
+
+  sonar-scanner:
+    image: sonarsource/sonar-scanner-cli
+    profiles: ['sonar']
+    environment:
+      SONAR_HOST_URL: http://sonarqube:9000
+      SONAR_TOKEN: ${SONAR_TOKEN:-}
+    volumes:
+      - .:/usr/src
 
 volumes:
   mysql-data:

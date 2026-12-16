@@ -6,6 +6,6 @@
     "db:up": "docker compose up -d mysql",
     "db:down": "docker compose down",
     "sonar:up": "docker compose --profile sonar up -d sonarqube",
-    "sonar": "docker run --rm --network host -e SONAR_HOST_URL=http://localhost:9000 -e SONAR_TOKEN=$SONAR_TOKEN -v \"$PWD:/usr/src\" sonarsource/sonar-scanner-cli"
+    "sonar": "docker compose --profile sonar run --rm sonar-scanner"
   }
 }
