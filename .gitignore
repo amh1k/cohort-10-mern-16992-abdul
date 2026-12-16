@@ -1,24 +1,18 @@
-# dependencies
 node_modules/
 
-# builds
 dist/
 build/
 
-# test / coverage
 coverage/
 .nyc_output/
 
-# env
 .env
 .env.*
 !.env.example
 !.env.test.example
 
-# sonar
 .scannerwork/
 
-# logs & OS
 *.log
 .DS_Store
 .vscode/
