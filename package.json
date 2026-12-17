@@ -3,9 +3,10 @@
   "private": true,
   "description": "Full-stack notes app (React + Node/Express + MySQL)",
   "scripts": {
-    "db:up": "docker compose up -d mysql",
+    "db:up": "docker compose up -d --wait mysql && npm run db:init",
     "db:down": "docker compose down",
     "sonar:up": "docker compose --profile sonar up -d sonarqube",
-    "sonar": "docker compose --profile sonar run --rm sonar-scanner"
+    "sonar": "docker compose --profile sonar run --rm sonar-scanner",
+    "db:init": "docker compose exec -T mysql sh -c 'mysql -uroot -p\"$MYSQL_ROOT_PASSWORD\"' < docker/mysql/init.sql"
   }
 }
