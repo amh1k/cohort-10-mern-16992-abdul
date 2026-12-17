@@ -7,6 +7,6 @@
     "db:down": "docker compose down",
     "sonar:up": "docker compose --profile sonar up -d sonarqube",
     "sonar": "docker compose --profile sonar run --rm sonar-scanner",
-    "db:init": "docker compose exec -T mysql sh -c 'mysql -uroot -p\"$MYSQL_ROOT_PASSWORD\"' < docker/mysql/init.sql"
+    "db:init": "docker compose exec -T mysql mysql -uroot -proot < docker/mysql/init.sql"
   }
 }
